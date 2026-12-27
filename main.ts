@@ -1,3 +1,2 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-const file = readdirSync('/input')[0];
-writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').replace(/([^\n])([^\n])/gu, '$2$1'));
+import f from'fs'
+f.globSync('/input/*.in').map(n=>f.writeFileSync('/output'+n.slice(6,-2)+'out',(''+f.readFileSync(n)).replace(/(.)(.)/gu,'$2$1')))
