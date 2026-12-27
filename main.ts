@@ -1,11 +1,3 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-
-const input = process.env.MAKEFUN_INPUT_DIR ?? "/input";
-const output = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const [file] = readdirSync(input);
-const text = readFileSync(input + "/" + file, "utf8");
-const swapped = text
-  .split("\n")
-  .map((line) => line.replace(/(.)(.)/gsu, "$2$1"))
-  .join("\n");
-writeFileSync(output + "/" + file.replace(".in", ".out"), swapped);
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+const file = readdirSync('/input')[0];
+writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').replace(/([^\n])([^\n])/gu, '$2$1'));
